@@ -1,0 +1,42 @@
+# Bank Reconciliation Engine v8  —  Python dependencies
+# Install with:  pip install -r requirements.txt
+#
+# Tested on Python 3.10+
+
+# ── Web framework ─────────────────────────────────────────────
+Flask>=3.0.0,<4.0.0
+
+# ── Database ──────────────────────────────────────────────────
+psycopg2-binary>=2.9.9
+
+# ── Data processing ───────────────────────────────────────────
+pandas>=2.1.0
+numpy>=1.26.0
+
+# ── Date parsing ──────────────────────────────────────────────
+python-dateutil>=2.9.0
+
+# ── Text / fuzzy matching ─────────────────────────────────────
+rapidfuzz>=3.6.0
+
+# ── Optimal assignment (Hungarian algorithm) ─────────────────
+scipy>=1.11.0
+
+# ── Excel output ──────────────────────────────────────────────
+openpyxl>=3.1.2
+
+# ── Environment variable loading ──────────────────────────────
+python-dotenv>=1.0.0
+
+# ── Live public-holiday calendar (optional but strongly recommended) ─────────
+# Enables holiday-aware business-day scoring in the date matching engine.
+# Without it, weekends are still excluded but public holidays (e.g. July 4,
+# Thanksgiving, Christmas) are treated as normal business days.
+holidays>=0.54
+
+# ── Azure authentication (JWT bearer token decoding) ─────────
+PyJWT>=2.8.0
+cryptography>=42.0.0          # required by PyJWT for RS256 / Azure JWKS
+
+# ── WSGI server (production) ──────────────────────────────────
+gunicorn>=22.0.0
